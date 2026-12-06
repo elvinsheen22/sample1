@@ -1,0 +1,107 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char name[50][50];
+    int batch[50];
+    int count = 0;
+    int choice, i, found;
+    char searchName[50];
+
+    while (1)
+    {
+        printf("\n============================\n");
+        printf("       ALUMNI DIRECTORY\n");
+        printf("============================\n");
+        printf("1. Add Alumnus\n");
+        printf("2. View All Alumni\n");
+        printf("3. Search Alumnus by Name\n");
+        printf("4. Exit\n");
+        printf("============================\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (count >= 50)
+                {
+                    printf("Alumni array is full!\n");
+                }
+                else
+                {
+                    printf("Enter alumnus name: ");
+                    scanf(" %49[^\n]", name[count]);
+
+                    printf("Enter batch year: ");
+                    scanf("%d", &batch[count]);
+
+                    count++;
+
+                    printf("Alumnus added successfully!\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0)
+                {
+                    printf("No alumni records available!\n");
+                }
+                else
+                {
+                    printf("\nS.No.\tName\t\tBatch Year\n");
+                    printf("--------------------------------\n");
+
+                    for (i = 0; i < count; i++)
+                    {
+                        printf("%d\t%s\t\t%d\n",
+                               i + 1, name[i], batch[i]);
+                    }
+                }
+                break;
+
+            case 3:
+                if (count == 0)
+                {
+                    printf("No alumni records available!\n");
+                }
+                else
+                {
+                    printf("Enter name to search: ");
+                    scanf(" %49[^\n]", searchName);
+
+                    found = 0;
+
+                    for (i = 0; i < count; i++)
+                    {
+                        if (strcmp(name[i], searchName) == 0)
+                        {
+                            printf("\nAlumnus Found!\n");
+                            printf("S.No.: %d\n", i + 1);
+                            printf("Name: %s\n", name[i]);
+                            printf("Batch Year: %d\n", batch[i]);
+
+                            found = 1;
+                        }
+                    }
+
+                    if (found == 0)
+                    {
+                        printf("Alumnus not found!\n");
+                    }
+                }
+                break;
+
+            case 4:
+                printf("Exiting Alumni Directory...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
